@@ -73,52 +73,44 @@ const StudentList: React.FC<StudentListProps> = ({
   return (
     <div className="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 p-6 flex-1 flex flex-col min-h-0">
       <div className="flex justify-between items-center mb-6 px-2">
-        <div>
-            <h2 className="text-xl font-bold text-slate-800">Alumnat</h2>
-            <p className="text-xs text-slate-400 mt-1">Llistat de classe</p>
-        </div>
-        <div className="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold text-sm">
+        <h2 className="text-xl font-bold text-slate-800">Alumnat</h2>
+        <span className="text-slate-600 font-medium text-sm tabular-nums whitespace-nowrap">
             {students.length}
-        </div>
+        </span>
       </div>
       
       <ul className="space-y-3 overflow-y-auto flex-1 pr-2 no-scrollbar">
         {students.map((student, index) => {
           const isSelected = selectedStudentId === student.id;
           return (
-          <li 
-            key={student.id} 
+          <li
+            key={student.id}
             onDragOver={handleDragOver}
             onDrop={(e) => handleDrop(e, index)}
+            className={`flex items-center rounded-2xl transition-colors duration-150 ${isSelected
+              ? 'bg-indigo-600 text-white'
+              : 'bg-slate-50 hover:bg-indigo-50 text-slate-700'}`}
           >
             <button
+              type="button"
               draggable
               onDragStart={(e) => handleDragStart(e, index)}
               onClick={() => onSelectStudent(student.id)}
-              className={`w-full text-left px-5 py-4 rounded-3xl transition-all duration-200 flex items-center justify-between group relative ${
-                isSelected 
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200' 
-                : 'bg-slate-50 hover:bg-indigo-50 text-slate-700'
-              }`}
+              aria-pressed={isSelected}
+              className="flex-1 min-w-0 flex items-center gap-2 text-left px-4 py-4 rounded-l-2xl"
             >
-               <div className="flex items-center gap-2 overflow-hidden pointer-events-none">
-                 <span className="p-1 opacity-50">
+                 <span aria-hidden="true" className="p-1 opacity-50">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z" /></svg>
                  </span>
-                 <span className={`font-medium truncate ${isSelected ? 'text-white' : 'group-hover:text-indigo-700'}`}>{student.name}</span>
-               </div>
-              
-              <div className="flex items-center gap-2">
-                {isSelected && (
-                    <div className="w-2 h-2 bg-white rounded-full"></div>
-                )}
-                 <div 
-                    onClick={(e) => { e.stopPropagation(); onDeleteStudent(student.id); }}
-                    className={`p-1.5 rounded-full transition-colors cursor-pointer pointer-events-auto ${isSelected ? 'text-indigo-300 hover:text-white hover:bg-indigo-500' : 'text-slate-300 hover:text-red-500 hover:bg-red-50'}`}
-                 >
+                 <span className="font-medium truncate">{student.name}</span>
+            </button>
+            <button
+                type="button"
+                onClick={() => onDeleteStudent(student.id)}
+                aria-label={`Esborrar ${student.name}`}
+                className={`shrink-0 p-3 mr-1 rounded-xl transition-colors ${isSelected ? 'text-white hover:bg-indigo-500' : 'text-slate-500 hover:text-red-600 hover:bg-red-50'}`}
+            >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" /></svg>
-                 </div>
-              </div>
             </button>
           </li>
         )})}

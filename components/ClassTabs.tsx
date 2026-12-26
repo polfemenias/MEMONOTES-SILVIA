@@ -61,10 +61,12 @@ const ClassTabs: React.FC<ClassTabsProps> = ({
                   onDragOver={handleDragOver}
                   onDrop={(e) => handleDrop(e, index)}
                   onClick={() => onSelectClassGroup(cg.id)}
-                  className={`flex flex-col items-start px-6 py-2.5 rounded-2xl transition-all duration-200 border cursor-pointer select-none text-left min-w-[140px] ${
+                  type="button"
+                  aria-pressed={isSelected}
+                  className={`flex flex-col items-start px-6 py-2.5 rounded-2xl transition-all duration-200 border cursor-pointer select-none text-left min-w-[140px] pr-12 ${
                   isSelected
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-200 pr-10 transform scale-105'
-                      : 'bg-white text-slate-600 border-transparent shadow-sm hover:bg-indigo-50 hover:text-indigo-600 group-hover:pr-10'
+                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      : 'bg-white text-slate-600 border-slate-200 hover:bg-indigo-50 hover:text-indigo-600'
                   }`}
               >
                   <span className={`text-[10px] font-extrabold uppercase tracking-wider mb-0.5 opacity-80 ${isSelected ? 'text-indigo-100' : 'text-slate-400'}`}>
@@ -76,7 +78,9 @@ const ClassTabs: React.FC<ClassTabsProps> = ({
               </button>
               <button 
                   onClick={(e) => { e.stopPropagation(); onDeleteClassGroup(cg.id); }}
-                  className={`absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full hover:bg-red-100 hover:text-red-500 transition-all z-10 ${isSelected ? 'text-indigo-300 hover:text-white hover:bg-red-500' : 'text-slate-300 hidden group-hover:block'}`}
+                  className={`absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full hover:bg-red-100 hover:text-red-500 transition-all z-10 ${isSelected ? 'text-indigo-300 hover:text-white hover:bg-red-500' : 'text-slate-500'}`}
+                  type="button"
+                  aria-label={`Esborrar classe ${cg.name}`}
                   title="Esborrar classe"
               >
                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
